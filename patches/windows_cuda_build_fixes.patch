@@ -1,0 +1,48 @@
+﻿diff --git a/mv_tools/fill_with_order_cuda/setup.py b/mv_tools/fill_with_order_cuda/setup.py
+index 2147df9..ee6e8a0 100644
+--- a/mv_tools/fill_with_order_cuda/setup.py
++++ b/mv_tools/fill_with_order_cuda/setup.py
+@@ -27,7 +27,7 @@ setup(
+             sources=[
+             "fill_with_order.cu",
+             "ext.cpp"],
+-            extra_compile_args={"nvcc": [], "cxx": cxx_compiler_flags})
++            extra_compile_args={"nvcc": ["-allow-unsupported-compiler"], "cxx": cxx_compiler_flags})
+         ],
+     cmdclass={
+         'build_ext': BuildExtension
+diff --git a/mv_tools/mv_cuda/setup.py b/mv_tools/mv_cuda/setup.py
+index b93652c..c990e22 100644
+--- a/mv_tools/mv_cuda/setup.py
++++ b/mv_tools/mv_cuda/setup.py
+@@ -14,6 +14,7 @@ from torch.utils.cpp_extension import CUDAExtension, BuildExtension
+ import os
+ 
+ cxx_compiler_flags = []
++glm_include_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "glm/")
+ 
+ if os.name == 'nt':
+     cxx_compiler_flags.append("/wd4624")
+@@ -27,7 +28,8 @@ setup(
+             sources=[
+             "mv_cuda.cu",
+             "ext.cpp"],
+-            extra_compile_args={"nvcc":  ["-Xptxas" ,"-O3","-I" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "glm/")], "cxx": cxx_compiler_flags})
++            include_dirs=[glm_include_dir],
++            extra_compile_args={"nvcc":  ["-allow-unsupported-compiler", "-Xptxas" ,"-O3","-I" + glm_include_dir], "cxx": cxx_compiler_flags})
+         ],
+     cmdclass={
+         'build_ext': BuildExtension
+diff --git a/submodules/diff-gaussian-rasterization/setup.py b/submodules/diff-gaussian-rasterization/setup.py
+index bb7220d..1763b98 100644
+--- a/submodules/diff-gaussian-rasterization/setup.py
++++ b/submodules/diff-gaussian-rasterization/setup.py
+@@ -26,7 +26,7 @@ setup(
+             "cuda_rasterizer/backward.cu",
+             "rasterize_points.cu",
+             "ext.cpp"],
+-            extra_compile_args={"nvcc": ["-I" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "third_party/glm/")]})
++            extra_compile_args={"nvcc": ["-allow-unsupported-compiler", "-I" + os.path.join(os.path.dirname(os.path.abspath(__file__)), "third_party/glm/")]})
+         ],
+     cmdclass={
+         'build_ext': BuildExtension

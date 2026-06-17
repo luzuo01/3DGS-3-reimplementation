@@ -1,0 +1,22 @@
+[dataset]
+sh_degree = 3
+source_path = "/path/to/mipnerf360/garden"
+model_path = "/path/to/outputs/garden"
+images = "images"
+depths = ""
+resolution = 4
+white_background = false
+train_test_exp = false
+data_device = "cuda"
+eval = true
+kernel_size = 0.0
+
+[pipeline]
+convert_SHs_python = false
+compute_cov3D_python = false
+debug = false
+antialiasing = false
+
+[sr]
+predown = 4
+scale = 4

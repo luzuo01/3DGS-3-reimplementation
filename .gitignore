@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.ckpt
+*.ciallo
+*.ply
+events.out.tfevents*
+outputs/
+data/
+datasets/
+*.zip
