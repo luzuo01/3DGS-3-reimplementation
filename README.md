@@ -44,7 +44,7 @@ docs/
 
 本次实验在 Windows 本地环境下完成，主要环境如下：
 
-- NVIDIA RTX 4070 Ti SUPER
+- NVIDIA RTX 4080
 - PyTorch 2.3.1 + CUDA 12.1
 - Visual Studio 2022 Build Tools
 - 原 Mobile3DGS3 仓库中的 CUDA 扩展
